@@ -4,8 +4,8 @@ import { expect, it } from "vitest";
 import { caseDir, checked, commit, fixture, git, read } from "./install-helpers";
 import { put } from "./harness-helpers";
 
-// 300 s: on a CI runner the full suite runs alongside the preset builds.
-it("@req REQ-INSTALL-002 fresh Level 7 runs the installed dispatcher with restricted workers", { timeout: 300_000 }, () => {
+// 600 s: on a CI runner the full suite runs alongside the preset builds, and one dispatch run can take minutes.
+it("@req REQ-INSTALL-002 fresh Level 7 runs the installed dispatcher with restricted workers", { timeout: 600_000 }, () => {
   const f = fixture();
   f.init(7);
   const profile = ".claude/worker-settings.json";

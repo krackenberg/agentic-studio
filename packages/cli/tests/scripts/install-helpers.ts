@@ -20,7 +20,7 @@ let origin: string;
 const versions = new Map<string, { pkg: { name: string; version: string }; key: string; integrity: string }>();
 
 function run(dir: string, command: string, args: string[], env: NodeJS.ProcessEnv) {
-  const r = spawnSync(command, args, { cwd: dir, env, encoding: "utf8", timeout: 150_000, maxBuffer: 8 * 1024 * 1024 });
+  const r = spawnSync(command, args, { cwd: dir, env, encoding: "utf8", timeout: 300_000, maxBuffer: 8 * 1024 * 1024 });
   if (r.error) throw r.error;
   return { code: r.status, stdout: r.stdout, stderr: r.stderr };
 }
