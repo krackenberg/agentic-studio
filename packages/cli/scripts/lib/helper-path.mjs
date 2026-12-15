@@ -195,6 +195,16 @@ function publicationHelpers(repo, path, roots) {
       if (basename(program) === "env" ? !/^[ \t]+[\w.+-]+[ \t]*$/.test(header.args) : header.args.trim()) return refused;
       return pin(program, chain);
     }
+    // A protected system name may be a link to its interpreter: on Linux /bin/sh resolves to
+    // /usr/bin/dash. It counts as immutable when it resolves to the pinned file and the
+    // directory that holds the name is protected too, so the operator cannot repoint it.
+    function systemAlias(program, pinned) {
+      try {
+        if (realpathSync(program) !== pinned) return false;
+        const parent = dirname(program);
+        return protectedPath(parent, statSync(parent));
+      } catch { return false; }
+    }
     const projectInterpreters = Object.create(null);
     function projectInterpreter(file, expected, mode = "rewrite") {
       const header = interpreter(file);
@@ -208,7 +218,7 @@ function publicationHelpers(repo, path, roots) {
       }
       if (JSON.stringify(expected?.[header.program]) !== JSON.stringify(digest))
         throw Error("project script interpreter differs from its pre-worker binding; run the task again");
-      if (pinned === header.program) return;
+      if (pinned === header.program || systemAlias(header.program, pinned)) return;
       if (mode === "entry") return [pinned, ...header.args.trim().split(/\s+/).filter(Boolean), file];
       if (mode === "clean") throw Error("nested hook helper requires an immutable interpreter or /usr/bin/env with an enrolled PATH command");
       const line = "#!" + pinned + header.args + "\n";
