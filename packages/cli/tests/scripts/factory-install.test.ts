@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, realpathSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, rmSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ROOT, cleanEnv, git, put, readReal, scratch } from "./harness-helpers";
@@ -183,7 +183,8 @@ describe("the factory carries no demo knowledge", SLOW, () => {
     expect(files.length).toBeGreaterThan(50);
     const hits: string[] = [];
     for (const f of files) {
-      if (f.startsWith("examples/") || EXEMPT.includes(f) || !existsSync(join(ROOT, f))) continue;
+      // Untracked entries can be directories or links to them (a nested repo, a virtualenv's lib64): only files hold text.
+      if (f.startsWith("examples/") || EXEMPT.includes(f) || !existsSync(join(ROOT, f)) || !statSync(join(ROOT, f)).isFile()) continue;
       // The example's location is a path, not knowledge of the demo: the gate and docs must be able to point at it.
       const text = readReal(f).replaceAll(EXAMPLE, "examples/<example>");
       for (const [term, re] of TERMS) if (re.test(text)) hits.push(`${f}: ${term}`);
