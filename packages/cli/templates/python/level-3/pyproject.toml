@@ -1,0 +1,6 @@
+[tool.mypy]
+python_version = "3.12"
+exclude = ['(^|/)node_modules/']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

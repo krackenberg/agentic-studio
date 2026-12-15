@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Factory project configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "preset": { "enum": ["typescript", "python", "go", "jvm", "dotnet"] },
+    "sourceDirs": { "$ref": "#/$defs/relativePaths", "minItems": 1 },
+    "sourceExtensions": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^\\." } },
+    "testPatterns": { "$ref": "#/$defs/relativePaths" },
+    "maxFileLines": { "type": "integer", "minimum": 1 },
+    "bannedPatterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern", "label"],
+        "properties": {
+          "pattern": { "type": "string" },
+          "label": { "type": "string", "minLength": 1 },
+          "flags": { "type": "string", "pattern": "^[dimsuv]*$" }
+        }
+      }
+    },
+    "reviewers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "reason", "paths"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9-]+$", "not": { "$ref": "#/$defs/coreReviewer" } },
+          "reason": { "type": "string", "minLength": 1 },
+          "paths": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "advisory": { "type": "boolean" },
+          "excludeTests": { "type": "boolean" }
+        }
+      }
+    },
+    "disableReviewers": { "type": "array", "items": { "$ref": "#/$defs/coreReviewer" } }
+  },
+  "$defs": {
+    "relativePaths": { "type": "array", "items": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))" } },
+    "coreReviewer": { "enum": ["review-security", "review-test-quality", "review-complexity", "review-requirements"] }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@krackenberg/factory-core",
+  "version": "0.1.0",
+  "description": "Shared core for agentic-studio: finding schema, policy, verdict engine and reviewer catalog.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/krackenberg/agentic-studio.git",
+    "directory": "packages/core"
+  }
+}

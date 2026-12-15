@@ -1,0 +1,68 @@
+{
+  "worktreeRoot": "../agent-worktrees",
+  "remote": "origin",
+  "worker": {
+    "model": "claude-sonnet-5-5",
+    "command": [
+      "claude",
+      "-p",
+      "--settings",
+      ".claude/worker-settings.json",
+      "--permission-mode",
+      "acceptEdits",
+      "--model",
+      "claude-sonnet-5-5"
+    ]
+  },
+  "workerEnv": [
+    "ANTHROPIC_API_KEY",
+    "NODE_USE_SYSTEM_CA",
+    "NODE_EXTRA_CA_CERTS"
+  ],
+  "setup": {
+    "command": [
+      "npm",
+      "ci",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "timeoutMinutes": 15
+  },
+  "gate": {
+    "timeoutMinutes": 15
+  },
+  "review": {
+    "model": "claude-opus-5-5",
+    "prepare": [
+      "npm",
+      "run",
+      "-s",
+      "review:scope",
+      "--",
+      "--base",
+      "{base}"
+    ],
+    "command": [
+      "sh",
+      "-c",
+      "claude -p --settings .claude/worker-settings.json --permission-mode acceptEdits --model claude-opus-5-5 \"Run the pr-review skill on the diff against $DISPATCH_BASE for task $DISPATCH_TASK. Write each reviewer report to .review/results/<name>.json in the documented format.\" && npm run -s review:gate"
+    ],
+    "timeoutMinutes": 15
+  },
+  "gh": [
+    "gh"
+  ],
+  "commit": {
+    "trailers": [
+      "Co-Authored-By: Claude <noreply@anthropic.com>"
+    ],
+    "author": {
+      "name": "Agent Dispatcher",
+      "email": "dispatch@dispatch.invalid"
+    },
+    "timeoutMinutes": 10
+  },
+  "publish": {
+    "timeoutMinutes": 5
+  }
+}

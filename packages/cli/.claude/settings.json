@@ -1,0 +1,101 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run check:level *)",
+      "Bash(npm run check:trace *)",
+      "Bash(npm run gate)",
+      "Bash(node scripts/gate.mjs)",
+      "Bash(node scripts/review-scope.mjs *)",
+      "Bash(node scripts/review-gate.mjs)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(./**/*.pem)",
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/settings.local.json)",
+      "Edit(./.githooks/**)",
+      "Edit(./scripts/gate.mjs)",
+      "Edit(./gate.steps.json)",
+      "Edit(./scripts/hooks/**)",
+      "Edit(./.github/workflows/**)",
+      "Edit(./package.json)",
+      "Edit(./tsconfig.json)",
+      "Edit(./scripts/check-level.mjs)",
+      "Edit(./scripts/check-traceability.mjs)",
+      "Edit(./.npmrc)",
+      "Edit(./vitest.config.*)",
+      "Edit(./vite.config.*)",
+      "Edit(./scripts/dispatch.mjs)",
+      "Edit(./scripts/lib/**)",
+      "Edit(./dispatch.config.json)",
+      "Edit(./.claude/worker-settings.json)",
+      "Edit(./scripts/review-gate.mjs)",
+      "Edit(./scripts/review-scope.mjs)",
+      "Edit(./factory.config.json)",
+      "Edit(./node_modules/**)",
+      "Edit(./bin/**)",
+      "Edit(./examples/invoice-service/.claude/settings.json)",
+      "Edit(./examples/invoice-service/.claude/settings.local.json)",
+      "Edit(./examples/invoice-service/.claude/worker-settings.json)",
+      "Edit(./examples/invoice-service/.githooks/**)",
+      "Edit(./examples/invoice-service/.github/workflows/**)",
+      "Edit(./examples/invoice-service/gate.steps.json)",
+      "Edit(./examples/invoice-service/package.json)",
+      "Edit(./examples/invoice-service/package-lock.json)",
+      "Edit(./examples/invoice-service/tsconfig.json)",
+      "Edit(./examples/invoice-service/factory.config.json)",
+      "Edit(./examples/invoice-service/dispatch.config.json)",
+      "Edit(./examples/invoice-service/.npmrc)",
+      "Edit(./examples/invoice-service/vitest.config.*)",
+      "Edit(./examples/invoice-service/node_modules/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/guard-bash.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/post-edit.mjs",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/stop-gate.mjs",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "sourceDirs": ["."],
+  "sourceExtensions": [".go"],
+  "testPatterns": ["**/*_test.go"],
+  "maxFileLines": 250,
+  "bannedPatterns": []
+}

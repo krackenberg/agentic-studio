@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 910" width="1280" height="910" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>agentic-studio architecture</title>
+<defs><marker id="a4b5563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4b5563"/></marker><marker id="adc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker><marker id="a6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/></marker><marker id="ab45309" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><style>
+.h{font-size:22px;font-weight:700;fill:#111827}.p{font-size:15px;font-weight:700}.t{font-size:13.5px;font-weight:650;fill:#111827}.s{font-size:11.5px;fill:#4b5563}.l{font-size:11px;font-weight:600}
+</style></defs>
+<rect width="1280" height="910" fill="#ffffff"/>
+<text x="40" y="40" class="h">agentic-studio: architecture as built</text>
+<text x="40" y="60" class="s">Models produce findings; packages/core decides. Humans merge.</text>
+<rect x="40" y="76" width="1200" height="84" rx="12" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+<text x="56" y="102" class="p" fill="#374151">GitHub</text>
+<rect x="190" y="88" width="240" height="60" rx="8" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="202" y="109" class="t">Pull requests</text>
+<text x="202" y="127" class="s">draft PRs from the dispatcher</text>
+<rect x="452" y="88" width="240" height="60" rx="8" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="464" y="109" class="t">CI checks (Actions)</text>
+<text x="464" y="127" class="s">cli.yml · core-and-control-plane.yml</text>
+<rect x="714" y="88" width="240" height="60" rx="8" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="726" y="109" class="t">Branch protection</text>
+<text x="726" y="127" class="s">final shipping control</text>
+<rect x="976" y="88" width="240" height="60" rx="8" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="988" y="109" class="t">Human reviewer</text>
+<text x="988" y="127" class="s">reviews and merges</text>
+<rect x="40" y="186" width="590" height="500" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="56" y="212" class="p" fill="#2563eb">packages/cli: factory CLI, runs in your repo</text>
+<text x="56" y="230" class="s">npm: @krackenberg/agentic-factory · levels 3–7</text>
+<rect x="64" y="246" width="240" height="56" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="76" y="267" class="t">Specs + tasks</text>
+<text x="76" y="285" class="s">specs/*/REQUIREMENTS.md · tasks/*.md</text>
+<rect x="366" y="246" width="240" height="56" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="378" y="267" class="t">trace + check</text>
+<text x="378" y="285" class="s">@req test citations · level checks</text>
+<rect x="64" y="322" width="240" height="56" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="76" y="343" class="t">Dispatcher  (level 7)</text>
+<text x="76" y="361" class="s">factory dispatch run · 1 worktree/task</text>
+<rect x="64" y="398" width="240" height="56" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="76" y="419" class="t">Coding agent worker</text>
+<text x="76" y="437" class="s">Claude CLI · limited to allowedPaths</text>
+<rect x="64" y="474" width="240" height="56" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="76" y="495" class="t">Gate  (level 6)</text>
+<text x="76" y="513" class="s">gate.steps.json · git hook · CI</text>
+<rect x="366" y="322" width="240" height="56" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="378" y="343" class="t">review-scope  (level 5)</text>
+<text x="378" y="361" class="s">picks reviewers by changed paths</text>
+<rect x="366" y="398" width="240" height="72" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="378" y="419" class="t">Read-only reviewers</text>
+<text x="378" y="437" class="s">Claude subagents · Codex · on-device</text>
+<text x="378" y="452" class="s">→ .review/results/&lt;name&gt;.json</text>
+<rect x="366" y="490" width="240" height="72" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="378" y="511" class="t">review-gate</text>
+<text x="378" y="529" class="s">validate JSON · merge by fingerprint</text>
+<text x="378" y="544" class="s">--rulings · exit 0 / 1 changes / 2 incomplete</text>
+<rect x="64" y="590" width="240" height="56" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="76" y="611" class="t">Draft PR</text>
+<text x="76" y="629" class="s">factory dispatch publish (gh)</text>
+<path d="M184 302 V322" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M184 378 V398" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M184 454 V474" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M114 474 V454" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#adc2626)"/>
+<text x="72" y="468" class="l" text-anchor="start" fill="#dc2626">red</text>
+<path d="M304 502 H318 V350 H366" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M486 378 V398" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M486 470 V490" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M426 562 V618 H304" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<text x="432" y="600" class="l" text-anchor="start" fill="#374151">approved</text>
+<path d="M64 618 H52 V160" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<text x="58" y="176" class="l" text-anchor="start" fill="#374151">opens PR</text>
+<path d="M486 246 V234 H184 V246" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a6b7280)"/>
+<rect x="650" y="186" width="590" height="500" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="666" y="212" class="p" fill="#7c3aed">services/control-plane: PR-3PO GitHub App</text>
+<text x="666" y="230" class="s">one Node process · OpenAI Responses API · npm start</text>
+<rect x="674" y="246" width="240" height="56" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="686" y="267" class="t">Webhook receiver</text>
+<text x="686" y="285" class="s">HMAC signature check</text>
+<rect x="674" y="322" width="240" height="56" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="686" y="343" class="t">Review coordinator</text>
+<text x="686" y="361" class="s">one review per PR · retries</text>
+<rect x="674" y="398" width="240" height="56" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="686" y="419" class="t">Wait for CI</text>
+<text x="686" y="437" class="s">checks · head SHA · commit authors</text>
+<rect x="674" y="474" width="240" height="56" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="686" y="495" class="t">Reviewer council</text>
+<text x="686" y="513" class="s">15 lenses in parallel · JSON findings</text>
+<rect x="674" y="550" width="240" height="72" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="686" y="571" class="t">Verdict</text>
+<text x="686" y="589" class="s">risk · change class + autonomy level</text>
+<text x="686" y="604" class="s">agent · budget → approve · shadow merge</text>
+<rect x="976" y="246" width="240" height="56" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="988" y="267" class="t">Evidence store</text>
+<text x="988" y="285" class="s">SQLite · SHA-256 hash-chained audit</text>
+<rect x="976" y="322" width="240" height="56" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="988" y="343" class="t">Dashboard + API</text>
+<text x="988" y="361" class="s">reviews · metrics · shadow · /healthz</text>
+<rect x="976" y="398" width="240" height="56" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="988" y="419" class="t">Feedback + outcomes</text>
+<text x="988" y="437" class="s">reactions · merges · reverts · incidents</text>
+<rect x="976" y="474" width="240" height="72" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="988" y="495" class="t">Repo policy</text>
+<text x="988" y="513" class="s">default-policy.json + policies/&lt;o&gt;/&lt;r&gt;</text>
+<text x="988" y="528" class="s">classes · agent ids · budgets · merge</text>
+<rect x="976" y="586" width="240" height="72" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="988" y="607" class="t">Publish to GitHub</text>
+<text x="988" y="625" class="s">comments · risk label · APPROVE</text>
+<text x="988" y="640" class="s">pinned to commit_id · never merges</text>
+<path d="M640 160 V274 H674" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<text x="646" y="178" class="l" text-anchor="start" fill="#374151">webhooks</text>
+<path d="M794 302 V322" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M794 378 V398" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M794 454 V474" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M794 530 V550" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M976 502 H958 V578 H914" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M914 596 H928 V622 H976" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M914 560 H944 V274 H976" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M1096 302 V322" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M1096 398 V378" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<path d="M1216 622 H1230 V160" fill="none" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<text x="1224" y="176" class="l" text-anchor="end" fill="#374151">review</text>
+<rect x="40" y="712" width="1200" height="112" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+<text x="56" y="738" class="p" fill="#b45309">packages/core: @krackenberg/factory-core</text>
+<text x="56" y="756" class="s">plain ESM + JSDoc · no dependencies · no I/O · the one place a pass/fail decision is made</text>
+<rect x="56" y="762" width="156" height="52" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+<text x="68" y="783" class="t">finding.js</text>
+<text x="68" y="801" class="s">schema · fingerprint</text>
+<rect x="224" y="762" width="156" height="52" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+<text x="236" y="783" class="t">policy.js</text>
+<text x="236" y="801" class="s">layer · validate · digest</text>
+<rect x="392" y="762" width="156" height="52" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+<text x="404" y="783" class="t">verdict.js</text>
+<text x="404" y="801" class="s">determineVerdict</text>
+<rect x="560" y="762" width="156" height="52" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+<text x="572" y="783" class="t">autonomy.js</text>
+<text x="572" y="801" class="s">classes · levels · agents</text>
+<rect x="728" y="762" width="156" height="52" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+<text x="740" y="783" class="t">rulings.js</text>
+<text x="740" y="801" class="s">judge a claim once</text>
+<rect x="896" y="762" width="156" height="52" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+<text x="908" y="783" class="t">catalog.js</text>
+<text x="908" y="801" class="s">15 reviewer lenses</text>
+<rect x="1064" y="762" width="156" height="52" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+<text x="1076" y="783" class="t">glob.js</text>
+<text x="1076" y="801" class="s">path matching</text>
+<path d="M486 712 V562" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ab45309)"/>
+<text x="494" y="704" class="l" text-anchor="start" fill="#b45309">bundled: finding · verdict · rulings</text>
+<path d="M794 712 V622" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ab45309)"/>
+<text x="802" y="704" class="l" text-anchor="start" fill="#b45309">workspace: all modules</text>
+<line x1="40" y1="852" x2="70" y2="852" stroke="#4b5563" stroke-width="1.6" marker-end="url(#a4b5563)"/>
+<text x="78" y="856" class="l" text-anchor="start" fill="#374151">flow</text>
+<line x1="130" y1="852" x2="160" y2="852" stroke="#dc2626" stroke-width="1.6" marker-end="url(#adc2626)"/>
+<text x="168" y="856" class="l" text-anchor="start" fill="#374151">retry the worker</text>
+<line x1="300" y1="852" x2="330" y2="852" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ab45309)"/>
+<text x="338" y="856" class="l" text-anchor="start" fill="#374151">imports core</text>
+<rect x="460" y="836" width="780" height="50" rx="8" fill="#fff" stroke="#6b7280" stroke-dasharray="6 4"/>
+<text x="474" y="854" class="l" text-anchor="start" fill="#374151">Planned: observe mode · sandboxed worker-runner · agent publisher App ·</text>
+<text x="474" y="872" class="l" text-anchor="start" fill="#374151">Postgres + job queue · learning loop that promotes change classes · same-model and spec-drift stops · A3 merge (shadow pilot)</text>
+</svg>

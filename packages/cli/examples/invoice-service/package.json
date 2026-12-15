@@ -1,0 +1,23 @@
+{
+  "name": "invoice-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:level": "factory check",
+    "check:trace": "factory trace",
+    "gate": "factory gate",
+    "setup": "git config core.hooksPath .githooks",
+    "dispatch": "factory dispatch",
+    "review:scope": "factory review-scope",
+    "review:gate": "factory review-gate"
+  },
+  "devDependencies": {
+    "@krackenberg/agentic-factory": "file:../..",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

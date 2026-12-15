@@ -1,0 +1,107 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+# The gate inherits read-only access. Only the release job can write packages.
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.12']
+        go: ['1.27.4']
+        jdk: ['21']
+        dotnet: ['10.0.404']
+    timeout-minutes: 90
+    outputs:
+      publish: ${{ steps.release.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm ci --prefix examples/invoice-service
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install pinned Python tools
+        run: |
+          python3.12 -m venv .venv
+          .venv/bin/python -m pip install -r templates/python/level-3/requirements-dev.txt
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - run: npm test -- tests/scripts/python-preset-smoke.test.ts
+      - uses: actions/setup-go@v6
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+      - name: Install golangci-lint 2.15.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive=golangci-lint-2.15.0-linux-amd64.tar.gz
+          curl --fail --location --retry 3 -O "https://github.com/golangci/golangci-lint/releases/download/v2.15.0/$archive"
+          echo "9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea  $archive" | sha256sum -c -
+          tar -xzf "$archive"
+          echo "$PWD/${archive%.tar.gz}" >> "$GITHUB_PATH"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.jdk }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+      - name: Share SDK caches across disposable acceptance projects
+        run: |
+          echo "GOCACHE=$RUNNER_TEMP/go-build" >> "$GITHUB_ENV"
+          echo "GOLANGCI_LINT_CACHE=$RUNNER_TEMP/golangci-lint-cache" >> "$GITHUB_ENV"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle" >> "$GITHUB_ENV"
+          echo "NUGET_PACKAGES=$RUNNER_TEMP/nuget" >> "$GITHUB_ENV"
+      - run: npm test -- tests/scripts/go-preset-smoke.test.ts
+      - run: npm test -- tests/scripts/jvm-preset-smoke.test.ts
+      - run: npm test -- tests/scripts/dotnet-preset-smoke.test.ts
+      - run: node scripts/gate.mjs
+      - name: Check release tag against package metadata
+        id: release
+        if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+        shell: bash
+        run: |
+          stable='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          [[ "$GITHUB_REF_NAME" =~ $stable ]] || exit 0
+
+          node --input-type=commonjs <<'NODE'
+          const { name, version } = require('./package.json');
+          if (name !== '@krackenberg/agentic-factory' ||
+              process.env.GITHUB_REF_NAME !== `v${version}`) {
+            throw new Error(`Release tag ${process.env.GITHUB_REF_NAME} does not match ${name}@${version}`);
+          }
+          NODE
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: gate
+    if: needs.gate.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@krackenberg'
+      - run: npm publish --registry=https://npm.pkg.github.com
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

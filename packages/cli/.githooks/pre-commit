@@ -1,0 +1,3 @@
+#!/bin/sh
+# Pre-commit: run the shared gate. Install once per clone with: npm run setup
+exec node scripts/gate.mjs

@@ -1,0 +1,39 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '{{scope}}'
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Install golangci-lint 2.15.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive=golangci-lint-2.15.0-linux-amd64.tar.gz
+          curl --fail --location --retry 3 -O "https://github.com/golangci/golangci-lint/releases/download/v2.15.0/$archive"
+          echo "9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea  $archive" | sha256sum -c -
+          tar -xzf "$archive"
+          echo "$PWD/${archive%.tar.gz}" >> "$GITHUB_PATH"
+      - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+      - run: npm run gate

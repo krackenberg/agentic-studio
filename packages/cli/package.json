@@ -1,0 +1,52 @@
+{
+  "name": "@krackenberg/agentic-factory",
+  "version": "0.3.0",
+  "description": "An installable agentic-engineering harness: context, specs with traceability, reviewer subagents, one gate and a background-agent dispatcher.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "factory": "bin/factory.mjs"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "templates/",
+    "specs/levels/",
+    ".claude/agents/",
+    ".claude/skills/",
+    "docs/"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/krackenberg/agentic-studio.git",
+    "directory": "packages/cli"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@krackenberg/factory-core": "file:../core"
+  },
+  "bundleDependencies": [
+    "@krackenberg/factory-core"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:level": "node scripts/check-level.mjs",
+    "check:trace": "node scripts/check-traceability.mjs",
+    "gate": "node scripts/gate.mjs",
+    "setup": "git config core.hooksPath .githooks",
+    "dispatch": "node scripts/dispatch.mjs",
+    "review:scope": "node scripts/review-scope.mjs",
+    "review:gate": "node scripts/review-gate.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

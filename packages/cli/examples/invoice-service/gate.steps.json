@@ -1,0 +1,6 @@
+[
+  { "name": "typecheck", "command": ["npm", "run", "-s", "typecheck"] },
+  { "name": "test", "command": ["npm", "test", "--silent"] },
+  { "name": "trace", "command": ["npm", "run", "-s", "check:trace", "--", "--strict"] },
+  { "name": "level", "command": ["npm", "run", "-s", "check:level", "--", "7"] }
+]

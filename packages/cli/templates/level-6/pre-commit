@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node "node_modules/{{package}}/scripts/gate.mjs"

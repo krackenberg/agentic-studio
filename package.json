@@ -1,0 +1,20 @@
+{
+  "name": "agentic-studio",
+  "private": true,
+  "description": "Spec in, merged change out: agentic-factory (packages/cli) and PR-3PO (services/control-plane) in one repository.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup": "npm install && npm ci --prefix packages/cli",
+    "test:core": "npm test --workspace @krackenberg/factory-core",
+    "test:cli": "npm test --prefix packages/cli",
+    "test:control-plane": "npm test --prefix services/control-plane && npm run policy:check --prefix services/control-plane",
+    "test": "npm run test:core && npm run test:control-plane && npm run test:cli"
+  },
+  "workspaces": [
+    "packages/core",
+    "services/control-plane"
+  ],
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Pre-commit: run the factory's gate. Install once per clone with: npm run setup
+exec node node_modules/@krackenberg/agentic-factory/scripts/gate.mjs

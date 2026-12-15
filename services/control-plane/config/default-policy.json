@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "model": "gpt-5.6-terra",
+  "modelPricing": {
+    "inputUsdPerMillion": 2.5,
+    "outputUsdPerMillion": 15
+  },
+  "maxDiffCharacters": 180000,
+  "checkWait": {
+    "timeoutSeconds": 1800,
+    "pollSeconds": 20,
+    "minimumCompletedChecks": 1,
+    "requiredContexts": []
+  },
+  "risk": {
+    "mediumScore": 2.2,
+    "highScore": 5.5,
+    "minimumFindingConfidence": 0.45,
+    "severityWeights": {
+      "info": 0.15,
+      "low": 0.5,
+      "medium": 1.5,
+      "high": 4,
+      "critical": 8
+    }
+  },
+  "autoApprove": {
+    "enabled": true,
+    "maximumFindingSeverity": "low",
+    "minimumConfidenceForBlockingFinding": 0.6,
+    "requireAllApplicableReviewers": true,
+    "denyBotAuthors": true,
+    "denyDrafts": true
+  },
+  "budget": {
+    "dailyUsdCeiling": 100,
+    "monthlyUsdCeiling": 2000,
+    "enforce": true
+  },
+  "merge": { "enabled": false, "maxChangedLines": 300, "maxFiles": 20 },
+  "neverMergePaths": [
+    { "pattern": "AGENTS.md", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "**/AGENTS.md", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "CLAUDE.md", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "**/CLAUDE.md", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": ".claude/**", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "**/.claude/**", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": ".githooks/**", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "**/.githooks/**", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "gate.steps.json", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "**/gate.steps.json", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "dispatch.config.json", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "**/dispatch.config.json", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "factory.config.json", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "**/factory.config.json", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "tasks/**", "reason": "agent rules, specs, tasks or gate and dispatcher config" },
+    { "pattern": "specs/**", "reason": "agent rules, specs, tasks or gate and dispatcher config" }
+  ],
+  "agentIdentities": ["factory-agent[bot]", "dispatch@dispatch.invalid"],
+  "defaultAutonomy": "A1",
+  "changeClasses": [
+    { "id": "docs", "paths": ["docs/**", "**/*.md"], "autonomy": "A2", "reason": "documentation" },
+    { "id": "tests-only", "paths": ["test/**", "tests/**", "**/*.test.*", "**/*.spec.*", "**/*_test.*"], "autonomy": "A2", "reason": "tests that do not change shipped code" },
+    {
+      "id": "agent-harness",
+      "paths": ["AGENTS.md", "**/AGENTS.md", "CLAUDE.md", "**/CLAUDE.md", ".claude/**", "**/.claude/**", ".githooks/**", "**/.githooks/**", "gate.steps.json", "**/gate.steps.json", "dispatch.config.json", "**/dispatch.config.json", "factory.config.json", "**/factory.config.json", "tasks/**", "specs/**"],
+      "autonomy": "A0",
+      "reason": "instructions, specs, tasks and gates that govern agents; an agent may not approve changes to its own rules"
+    }
+  ],
+  "alwaysRequireHuman": [
+    { "pattern": "**/.pr-3po/**", "reason": "repository-local PR-3PO policy" },
+    { "pattern": "**/pr-3po*.json", "reason": "repository-local PR-3PO policy" },
+    { "pattern": ".github/CODEOWNERS", "reason": "governance ownership" },
+    { "pattern": ".github/workflows/**", "reason": "CI/CD and token permissions" },
+    { "pattern": "**/auth/**", "reason": "authentication boundary" },
+    { "pattern": "**/authorization/**", "reason": "authorization boundary" },
+    { "pattern": "**/permissions/**", "reason": "authorization policy" },
+    { "pattern": "**/secrets/**", "reason": "secret handling" },
+    { "pattern": "**/*credential*", "reason": "credential handling" },
+    { "pattern": "**/*encrypt*", "reason": "cryptography" },
+    { "pattern": "**/*.tf", "reason": "infrastructure lifecycle" },
+    { "pattern": "**/migrations/**", "reason": "database migration" },
+    { "pattern": "**/governance/**", "reason": "governance controls" }
+  ],
+  "neverAutoApprovePaths": [
+    { "pattern": "packages/core/**", "reason": "shared verdict engine, policy rules, finding schema and reviewer prompts" },
+    { "pattern": "services/control-plane/config/**", "reason": "PR-3PO root policy" },
+    { "pattern": "services/control-plane/policies/**", "reason": "PR-3PO repository policy" },
+    { "pattern": "services/control-plane/src/reviewers/**", "reason": "PR-3PO reviewer routing and model calls" },
+    { "pattern": "**/.pr-3po/**", "reason": "repository-local PR-3PO policy" },
+    { "pattern": "**/pr-3po*.json", "reason": "repository-local PR-3PO policy" },
+    { "pattern": ".github/workflows/**", "reason": "CI/CD and token permissions" },
+    { "pattern": "**/auth/**", "reason": "authentication boundary" },
+    { "pattern": "**/authorization/**", "reason": "authorization boundary" },
+    { "pattern": "**/secrets/**", "reason": "secret handling" },
+    { "pattern": "**/*credential*", "reason": "credential handling" },
+    { "pattern": "**/*encrypt*", "reason": "cryptography" },
+    { "pattern": "**/*.tf", "reason": "infrastructure lifecycle" },
+    { "pattern": "**/governance/**", "reason": "governance controls" }
+  ],
+  "alwaysRequireHumanContent": [
+    {
+      "pattern": "\\b(authenticat(?:e|ion)|authoriz(?:e|ation)|tenant[_ -]?(?:id|boundary)|secret|credential|encrypt|decrypt|KMS|IAM|RBAC)\\b",
+      "reason": "security or tenant-boundary semantics"
+    },
+    {
+      "pattern": "\\b(pull_request_target|GITHUB_TOKEN|permissions:|resource[ \\t]+\\\"|apiVersion:|kind:[ \\t]+(?:Deployment|Service|Ingress))\\b",
+      "reason": "CI/CD or infrastructure semantics"
+    }
+  ],
+  "securityReviewerIds": ["security-tenant-isolation", "supply-chain", "github-actions", "infrastructure-as-code"],
+  "suppressions": []
+}

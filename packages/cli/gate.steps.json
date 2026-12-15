@@ -1,0 +1,5 @@
+[
+  { "name": "typecheck", "command": ["npm", "run", "-s", "typecheck"] },
+  { "name": "level", "command": ["npm", "run", "-s", "check:level", "--", "7"], "timeoutSeconds": 1800 },
+  { "name": "example", "command": ["env", "-u", "HARNESS_GATE_ACTIVE", "npm", "--prefix", "examples/invoice-service", "run", "-s", "gate"], "timeoutSeconds": 900 }
+]

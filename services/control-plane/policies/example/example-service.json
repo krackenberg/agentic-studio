@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "alwaysRequireHuman": [
+    { "pattern": "**/.pr-3po/**", "reason": "repository-local PR-3PO policy" },
+    { "pattern": "**/pr-3po*.json", "reason": "repository-local PR-3PO policy" },
+    { "pattern": ".github/CODEOWNERS", "reason": "governance ownership" },
+    { "pattern": ".github/workflows/**", "reason": "CI/CD and token permissions" },
+    { "pattern": "src/auth/**", "reason": "authentication boundary" },
+    { "pattern": "src/tenancy/**", "reason": "tenant boundary" },
+    { "pattern": "infra/**", "reason": "infrastructure lifecycle" },
+    { "pattern": "db/migrations/**", "reason": "database migration" },
+    { "pattern": "ops/backup/**", "reason": "backup/restore correctness" }
+  ],
+  "suppressions": [
+    {
+      "reviewerId": "supportability",
+      "ruleId": "missing-debug-log-for-pure-function",
+      "reason": "Pure domain functions have no runtime logging obligation",
+      "approvedBy": "example-tech-lead",
+      "expiresAt": "2026-10-01T00:00:00Z"
+    }
+  ]
+}

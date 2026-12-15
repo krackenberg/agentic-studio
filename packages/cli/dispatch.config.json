@@ -1,0 +1,64 @@
+{
+  "worktreeRoot": "../agent-worktrees",
+  "remote": "origin",
+  "worker": {
+    "model": "gpt-6.2-sol",
+    "command": [
+      "sh",
+      "-ec",
+      "export CODEX_HOME=\"$(node -p 'require(\"node:os\").userInfo().homedir')/.codex\"; exec codex exec --ignore-user-config --ephemeral --sandbox workspace-write --model gpt-6.2-sol -"
+    ]
+  },
+  "workerEnv": [
+    "NODE_USE_SYSTEM_CA",
+    "NODE_EXTRA_CA_CERTS",
+    "JAVA_HOME",
+    "GRADLE_USER_HOME",
+    "DOTNET_ROOT",
+    "NUGET_PACKAGES",
+    "GOCACHE",
+    "GOMODCACHE",
+    "GOLANGCI_LINT_CACHE",
+    "PIP_FIND_LINKS"
+  ],
+  "setup": {
+    "command": [
+      "sh",
+      "-ec",
+      "npm ci --no-audit --no-fund && npm ci --prefix examples/invoice-service --no-audit --no-fund"
+    ],
+    "timeoutMinutes": 15
+  },
+  "gate": {
+    "timeoutMinutes": 75
+  },
+  "review": {
+    "model": "gpt-6.2-astra",
+    "prepare": [
+      "node",
+      "scripts/review-scope.mjs",
+      "--base",
+      "{base}"
+    ],
+    "command": [
+      "sh",
+      "-ec",
+      "git show \"$DISPATCH_BASE:tools/codex-review.mjs\" > \"$HOME/codex-review.mjs\"; exec node \"$HOME/codex-review.mjs\""
+    ],
+    "timeoutMinutes": 15
+  },
+  "gh": [
+    "gh"
+  ],
+  "commit": {
+    "trailers": [],
+    "author": {
+      "name": "Agent Dispatcher",
+      "email": "dispatch@dispatch.invalid"
+    },
+    "timeoutMinutes": 10
+  },
+  "publish": {
+    "timeoutMinutes": 5
+  }
+}

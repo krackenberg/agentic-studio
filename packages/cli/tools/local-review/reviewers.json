@@ -1,0 +1,5 @@
+{
+  "review-security": { "model": "apple/afm-3-core-advanced", "macOSBuild": "26B131" },
+  "review-test-quality": { "model": "apple/afm-3-core-advanced", "macOSBuild": "26B131" },
+  "review-requirements": { "model": "apple/afm-3-core-advanced", "macOSBuild": "26B131" }
+}

@@ -1,0 +1,7 @@
+{
+  "sourceDirs": ["src"],
+  "sourceExtensions": [".cs"],
+  "testPatterns": ["**/*Tests/**/*.cs"],
+  "maxFileLines": 250,
+  "bannedPatterns": []
+}

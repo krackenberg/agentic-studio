@@ -1,0 +1,7 @@
+{
+  "sourceDirs": ["src/main/java", "src/main/kotlin"],
+  "sourceExtensions": [".java", ".kt"],
+  "testPatterns": ["src/test/**/*Test.java", "src/test/**/*Test.kt"],
+  "maxFileLines": 250,
+  "bannedPatterns": []
+}

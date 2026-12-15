@@ -1,0 +1,19 @@
+{
+  "name": "PR-3PO",
+  "url": "https://YOUR_HOST/",
+  "hook_attributes": {
+    "url": "https://YOUR_HOST/webhooks/github",
+    "active": true
+  },
+  "redirect_url": "https://YOUR_HOST/",
+  "public": false,
+  "default_permissions": {
+    "checks": "read",
+    "commit_statuses": "read",
+    "contents": "read",
+    "issues": "write",
+    "metadata": "read",
+    "pull_requests": "write"
+  },
+  "default_events": ["pull_request", "repository_dispatch"]
+}

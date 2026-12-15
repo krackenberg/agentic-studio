@@ -1,0 +1,25 @@
+{
+  "name": "pr-3po",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Auditable, policy-gated AI pull-request review council",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "node --experimental-strip-types src/server.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "digest": "node --experimental-strip-types src/cli/digest.ts",
+    "feedback:sync": "node --experimental-strip-types src/cli/sync-feedback.ts",
+    "quarterly": "node --experimental-strip-types src/cli/quarterly.ts",
+    "policy:check": "node --experimental-strip-types src/cli/check-policy.ts",
+    "policy:propose": "node --experimental-strip-types src/cli/propose-policy.ts",
+    "simulate": "node --experimental-strip-types src/cli/simulate.ts",
+    "shadow:report": "node --experimental-strip-types src/cli/shadow-report.ts"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@krackenberg/factory-core": "0.1.0"
+  }
+}

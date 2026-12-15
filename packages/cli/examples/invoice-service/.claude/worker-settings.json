@@ -1,0 +1,83 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run check:level *)",
+      "Bash(npm run check:trace *)",
+      "Bash(npm run gate)",
+      "Bash(npm run review:scope *)",
+      "Bash(npm run review:gate)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(./**/*.pem)",
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/settings.local.json)",
+      "Edit(./.githooks/**)",
+      "Edit(./gate.steps.json)",
+      "Edit(./.github/workflows/**)",
+      "Edit(./package.json)",
+      "Edit(./tsconfig.json)",
+      "Edit(./.npmrc)",
+      "Edit(./vitest.config.*)",
+      "Edit(./vite.config.*)",
+      "Edit(./factory.config.json)",
+      "Edit(./dispatch.config.json)",
+      "Edit(./.claude/worker-settings.json)",
+      "Edit(./node_modules/**)",
+      "Bash(git push*)",
+      "Bash(gh *)",
+      "Bash(git remote*)",
+      "Bash(git config*)",
+      "Read(~/.config/gh/**)",
+      "Edit(./tasks/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/node_modules/@krackenberg/agentic-factory/scripts/hooks/guard-bash.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/node_modules/@krackenberg/agentic-factory/scripts/hooks/post-edit.mjs",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/node_modules/@krackenberg/agentic-factory/scripts/hooks/stop-gate.mjs",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}
