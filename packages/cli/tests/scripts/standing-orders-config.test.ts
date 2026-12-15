@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { expect, it } from "vitest";
 import { ROOT, cleanEnv, put } from "./harness-helpers";
-import { taskText } from "./dispatch-helpers";
+import { dispatchEnv, taskText } from "./dispatch-helpers";
 import { assertLocal, checkedGit, cli, config, denied, ordinary, policy, project, rule, task } from "./standing-orders-helpers";
 
 it.each(["", '{"preset":"typescript"}'])("@req REQ-SO-001 preserves legacy publish and question handling with config %j", raw => {
@@ -26,7 +26,8 @@ it("@req REQ-SO-001 enforces an opted-in project's policy through the npm-instal
   expect(install.status, install.stderr).toBe(0);
   f.plan(task, [denied]);
   const run = spawnSync(join(f.root, "node_modules/.bin/factory"), ["dispatch", "run", task, "--publish"],
-    { cwd: f.repo, env: cleanEnv(), encoding: "utf8", timeout: 120_000 });
+    // The fixture PATH, as in the other dispatch tests: binding a CI runner's full PATH (every SDK) can outlast the timeout.
+    { cwd: f.repo, env: dispatchEnv(), encoding: "utf8", timeout: 120_000 });
   expect(f.attempts(task), run.stderr).toBe(1);
   expect(f.outcome(task)).toBe("blocked");
   expect(run.signal).toBeNull();
