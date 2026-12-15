@@ -4,3 +4,4 @@ dist/
 .review/
 .harness/
 /.agent/
+.venv/
